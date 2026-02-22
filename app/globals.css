@@ -1,0 +1,139 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-mono: 'Courier New', Courier, monospace;
+  }
+
+  body {
+    @apply bg-black text-neon-green font-mono;
+    background-image: 
+      linear-gradient(rgba(0, 255, 65, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 255, 65, 0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+  }
+}
+
+@layer components {
+  .scanline {
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .scanline::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      to bottom,
+      transparent 0%,
+      rgba(0, 255, 65, 0.1) 50%,
+      transparent 100%
+    );
+    animation: scan 8s linear infinite;
+    pointer-events: none;
+    z-index: 50;
+  }
+
+  .terminal-panel {
+    @apply bg-black/80 border border-neon-green/30 rounded-lg p-6 backdrop-blur-sm;
+    box-shadow: 
+      0 0 20px rgba(0, 255, 65, 0.1),
+      inset 0 0 20px rgba(0, 255, 65, 0.05);
+  }
+
+  .glass-panel {
+    @apply bg-gradient-to-br from-black/90 to-black/70 border border-neon-green/20 backdrop-blur-md rounded-xl;
+    box-shadow: 
+      0 8px 32px 0 rgba(0, 255, 65, 0.1),
+      inset 0 0 20px rgba(0, 255, 65, 0.05);
+  }
+
+  .neon-text {
+    text-shadow: 
+      0 0 7px #00ff41,
+      0 0 10px #00ff41,
+      0 0 21px #00ff41;
+  }
+
+  .glitch {
+    animation: flicker 0.15s infinite;
+  }
+
+  .terminal-input {
+    @apply w-full bg-black/50 border-2 border-neon-green/50 rounded px-4 py-3 
+           text-neon-green font-mono focus:outline-none focus:border-neon-green 
+           focus:shadow-neon transition-all placeholder-neon-green/40;
+  }
+
+  .terminal-button {
+    @apply px-6 py-3 bg-neon-green/10 border-2 border-neon-green text-neon-green 
+           font-mono font-bold rounded hover:bg-neon-green hover:text-black 
+           transition-all duration-300 shadow-neon hover:shadow-neon-blue
+           disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-neon-green/10 
+           disabled:hover:text-neon-green;
+  }
+
+  .status-badge {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-full border text-sm font-mono;
+  }
+
+  .encryption-bar {
+    @apply h-2 bg-neon-green/20 rounded-full overflow-hidden;
+  }
+
+  .encryption-bar-fill {
+    @apply h-full bg-gradient-to-r from-neon-green via-neon-blue to-neon-green 
+           animate-pulse-slow;
+  }
+}
+
+@layer utilities {
+  .text-glow {
+    text-shadow: 0 0 10px currentColor;
+  }
+
+  .border-glow {
+    box-shadow: 0 0 10px currentColor;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #000;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #00ff41;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #00d9ff;
+}
+
+/* Typing animation */
+@keyframes typing {
+  from { width: 0 }
+  to { width: 100% }
+}
+
+@keyframes blink {
+  50% { border-color: transparent }
+}
+
+.typing-animation {
+  overflow: hidden;
+  border-right: 2px solid #00ff41;
+  white-space: nowrap;
+  animation: typing 3s steps(40), blink 0.75s step-end infinite;
+}
